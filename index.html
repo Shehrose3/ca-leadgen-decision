@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>California Lead-Gen: Go / No-Go</title>
+<meta name="description" content="Decision brief: statewide Wyoming lead-gen site forwarding to Drop Tyne at 10% of closed job value.">
+<style>
+:root{
+  --ink:#14202e; --ink2:#3d4c5e; --muted:#6b7a8c; --line:#e2e8f0;
+  --bg:#f6f8fa; --card:#ffffff; --navy:#0f2a43; --navy2:#16405f;
+  --accent:#c97b1e; --accent-soft:#fdf3e7; --green:#1d7a4f; --green-soft:#e9f6ef;
+  --red:#b3382e; --red-soft:#fbeeec; --amber:#9a6a12; --amber-soft:#fdf6e0;
+  --radius:14px; --shadow:0 1px 3px rgba(15,42,67,.07),0 8px 24px rgba(15,42,67,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:52px 0 40px}
+.eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#f0b26b;font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.12;font-weight:800;letter-spacing:-.01em;max-width:780px}
+.sub{margin-top:14px;font-size:clamp(15px,2vw,18px);color:#c9d8e6;max-width:720px}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.meta span{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);padding:5px 12px;border-radius:999px;font-size:13px;color:#e6eef6}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:8px;padding-bottom:8px;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink2);font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px}
+nav a:hover{background:var(--accent-soft);color:var(--navy)}
+section{padding:38px 0 6px;scroll-margin-top:64px}
+h2{font-size:clamp(21px,3vw,27px);font-weight:800;letter-spacing:-.01em;color:var(--navy);margin-bottom:6px}
+.lede{color:var(--ink2);max-width:760px;margin-bottom:20px;font-size:15.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px;margin-bottom:18px}
+.verdict{border-left:6px solid var(--accent);background:linear-gradient(180deg,#fff,#fffaf3)}
+.verdict .big{font-size:clamp(19px,2.6vw,24px);font-weight:800;color:var(--navy);line-height:1.3}
+.verdict p{margin-top:10px;color:var(--ink2)}
+.grid{display:grid;gap:16px}
+.g3{grid-template-columns:repeat(3,1fr)} .g2{grid-template-columns:repeat(2,1fr)} .g4{grid-template-columns:repeat(4,1fr)}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px}
+.stat .n{font-size:clamp(22px,3vw,30px);font-weight:800;color:var(--navy);line-height:1.1}
+.stat .l{font-size:13px;color:var(--muted);margin-top:5px}
+.stat .s{font-size:12px;color:var(--muted);margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.tag.ok{background:var(--green-soft);color:var(--green)} .tag.no{background:var(--red-soft);color:var(--red)}
+.tag.warn{background:var(--amber-soft);color:var(--amber)} .tag.info{background:#e8f0f8;color:var(--navy2)}
+ul.clean{list-style:none} ul.clean li{padding:9px 0 9px 26px;position:relative;border-bottom:1px solid #eef2f6;color:var(--ink2);font-size:15px}
+ul.clean li:last-child{border-bottom:none}
+ul.clean li::before{content:"";position:absolute;left:2px;top:16px;width:8px;height:8px;border-radius:50%;background:var(--accent)}
+ul.clean li b{color:var(--ink)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:2px solid var(--line)}
+td{padding:11px 12px;border-bottom:1px solid #eef2f6;color:var(--ink2);vertical-align:top}
+td b{color:var(--ink)} tr:last-child td{border-bottom:none}
+.bar-row{display:grid;grid-template-columns:150px 1fr 92px;align-items:center;gap:12px;padding:7px 0;font-size:14px}
+.bar-row .bl{color:var(--ink2);font-weight:600}
+.bar-track{background:#edf1f5;border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--navy2),#2e6ea3);width:0;transition:width 1s ease}
+.bar-fill.hot{background:linear-gradient(90deg,#b3382e,#d96a4f)}
+.bar-fill.warm{background:linear-gradient(90deg,#c97b1e,#e5a44e)}
+.bar-row .bv{text-align:right;font-weight:700;color:var(--navy);font-variant-numeric:tabular-nums}
+.funnel{display:grid;gap:10px}
+.fstep{display:grid;grid-template-columns:210px 1fr 150px;align-items:center;gap:14px}
+.fstep .fl{font-weight:700;color:var(--navy);font-size:14.5px}
+.fstep .fl small{display:block;font-weight:500;color:var(--muted);font-size:12.5px}
+.fstep .fv{text-align:right;font-weight:800;color:var(--navy);font-variant-numeric:tabular-nums;font-size:15px}
+.fstep .fv small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.calc{display:grid;grid-template-columns:1.15fr .85fr;gap:26px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.presets button{border:1.5px solid var(--line);background:#fff;color:var(--navy);font-weight:700;font-size:13.5px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:all .15s}
+.presets button:hover{border-color:var(--accent)}
+.presets button.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.slider{margin-bottom:20px}
+.slider .row{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:7px}
+.slider label{font-weight:700;color:var(--navy);font-size:14.5px}
+.slider .val{font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;font-size:16px}
+.slider input[type=range]{width:100%;accent-color:var(--accent);height:28px;cursor:pointer}
+.slider .hint{font-size:12.5px;color:var(--muted)}
+.outputs{background:var(--navy);border-radius:var(--radius);color:#fff;padding:24px;display:flex;flex-direction:column;gap:16px}
+.outputs .o{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(255,255,255,.14);padding-bottom:13px}
+.outputs .o:last-child{border-bottom:none;padding-bottom:0}
+.outputs .ol{color:#b9cbdd;font-size:13.5px;font-weight:600}
+.outputs .ov{font-size:24px;font-weight:800;font-variant-numeric:tabular-nums}
+.outputs .ov small{font-size:13px;color:#b9cbdd;font-weight:600}
+.note{font-size:13px;color:var(--muted);margin-top:12px}
+.callout{border-radius:var(--radius);padding:18px 20px;margin-bottom:18px;font-size:15px}
+.callout.red{background:var(--red-soft);border:1px solid #f3d2cd;color:#6e231c}
+.callout.amber{background:var(--amber-soft);border:1px solid #f0e2b8;color:#5f4a0e}
+.callout.green{background:var(--green-soft);border:1px solid #c8e8d6;color:#14532f}
+.callout b{color:inherit}
+.opt{display:grid;grid-template-columns:52px 1fr;gap:16px;padding:20px 0;border-bottom:1px solid #eef2f6}
+.opt:last-child{border-bottom:none}
+.opt .rank{width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center}
+.opt .rank.dim{background:#c3cedb;color:var(--navy)}
+.opt h3{font-size:17px;color:var(--navy);margin-bottom:5px}
+.opt p{color:var(--ink2);font-size:14.5px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.tstep{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.tstep .when{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:7px}
+.tstep h3{font-size:15.5px;color:var(--navy);margin-bottom:6px}
+.tstep p{font-size:13.5px;color:var(--ink2)}
+.decision{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:18px;padding:32px;margin:30px 0 10px}
+.decision h2{color:#fff}
+.decision p{color:#c9d8e6;max-width:760px}
+.decision .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.decision .do{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:18px}
+.decision .do h3{font-size:15.5px;margin-bottom:6px}
+.decision .do p{font-size:13.5px}
+footer{padding:34px 0 54px;color:var(--muted);font-size:13px}
+footer .card{padding:20px 24px}
+@media(max-width:820px){
+  .g3,.g4{grid-template-columns:repeat(2,1fr)}
+  .calc{grid-template-columns:1fr}
+  .timeline{grid-template-columns:repeat(2,1fr)}
+  .decision .opts{grid-template-columns:1fr}
+  .fstep{grid-template-columns:130px 1fr 104px;gap:9px}
+  .bar-row{grid-template-columns:104px 1fr 76px;gap:9px}
+  header{padding:40px 0 32px}
+  .card{padding:19px}
+}
+@media(max-width:480px){
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .wrap{padding:0 16px}
+}
+</style></head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="kicker">Expansion decision brief</div>
+    <h1>California Lead-Gen: Go, Staged. Not Whole-State Day One.</h1>
+    <p class="sub">Same model as our Georgia, Carolinas, Tennessee and Florida sites, judged on sourced data. Demolition core, with excavation, land clearing, concrete removal and pool demolition surface. Organic city-service pages, no GBP, calls forward to partner contractors.</p>
+    <div class="meta">
+      <span>State <b>California, 39,355,309 people</b></span>
+      <span>Phase 1 <b>SoCal cluster, 3 partners</b></span>
+      <span>Gate <b>Legal clearance first</b></span>
+      <span>Prepared <b>17 Dec 2026</b></span>
+    </div>
+  </div>
+</header>
+<nav><div class="wrap">
+  <a href="#verdict">Verdict</a><a href="#market">Market facts</a><a href="#legal">Legal gate</a><a href="#competition">Competition</a><a href="#funnel">Lead funnel</a><a href="#calculator">Revenue calculator</a><a href="#coverage">Partner coverage</a><a href="#options">Options ranked</a><a href="#decision">Decision needed</a>
+</div></nav>
+<main class="wrap">
+
+<section id="verdict">
+  <h2>Verdict</h2>
+  <p class="lede">Short version first. Evidence and the interactive model follow. Every market number is sourced and dated. Every funnel number is a labelled assumption.</p>
+  <div class="card verdict" style="border-left-color:var(--green)">
+    <div class="big">Go, staged SoCal-first. No to whole-state day one. Legal clearance before anything launches.</div>
+    <p>California is the opposite problem from Wyoming. Demand ceiling is not the issue: 39,355,309 people, six metros above 1.98 million, job values double Wyoming, work runs year-round. The constraints are partner operations, real competition, and one legal gate on how we get paid. Phase 1 is the SoCal cluster, Los Angeles and Orange County, Inland Empire, San Diego. That is roughly 53% of the state with 3 partners instead of 6 to 10. Whole-state becomes a year-two expansion once the structure and partners are proven.</p>
+    <p>Conservative mature SoCal case: 15 qualified leads a month, 20% close rate, $12,000 average job, about <b>$3,600 a month</b> to us. Optimistic: 40 leads, 30% close, $18,000 job, about <b>$21,600 a month</b>. Close rate is unmeasured, which is why a paid test sits inside the plan.</p>
+  </div>
+  <div class="grid g4">
+    <div class="stat"><div class="n">39,355,309</div><div class="l">California population, 66.8x Wyoming</div><div class="s">Census Bureau, July 2025. LA metro alone 12,844,441</div></div>
+    <div class="stat"><div class="n">$1,000 to $2,000</div><div class="l">Our 10% per closed job, blended demolition-led mix</div><div class="s">Job $12,000 to $20,000. Double Wyoming per close</div></div>
+    <div class="stat"><div class="n">10 to 40</div><div class="l">Qualified leads per month at maturity, gross statewide</div><div class="s">Assumption-labelled funnel below. One partner serves 5 to 15</div></div>
+    <div class="stat"><div class="n">3 partners</div><div class="l">Phase 1 SoCal coverage, about 53% of the state</div><div class="s">Whole state needs 6 minimum, 9 to 10 clusters full</div></div>
+  </div>
+</section>
+
+<section id="market">
+  <h2>Market facts</h2>
+  <p class="lede">Scale is real. Growth is not. Demand here is replacement and remodel of old, valuable stock, not greenfield building.</p>
+  <div class="card">
+    <h3 style="color:var(--navy);margin-bottom:4px">Metro scale: each one is a state we already work</h3>
+    <p class="note" style="margin:0 0 14px">Census Bureau, July 2025 estimates. Wyoming, for reference, is 588,753.</p>
+    <div class="bar-row"><span class="bl">Los Angeles metro</span><div class="bar-track"><div class="bar-fill" data-w="100"></div></div><span class="bv">12,844,441</span></div>
+    <div class="bar-row"><span class="bl">Inland Empire</span><div class="bar-track"><div class="bar-fill" data-w="37"></div></div><span class="bv">4,769,007</span></div>
+    <div class="bar-row"><span class="bl">Bay Area (SF-Oakland)</span><div class="bar-track"><div class="bar-fill" data-w="36"></div></div><span class="bv">4,630,041</span></div>
+    <div class="bar-row"><span class="bl">San Diego</span><div class="bar-track"><div class="bar-fill" data-w="26"></div></div><span class="bv">3,282,248</span></div>
+    <div class="bar-row"><span class="bl">Sacramento</span><div class="bar-track"><div class="bar-fill" data-w="19"></div></div><span class="bv">2,477,274</span></div>
+    <div class="bar-row"><span class="bl">San Jose</span><div class="bar-track"><div class="bar-fill" data-w="15"></div></div><span class="bv">1,984,473</span></div>
+    <div class="bar-row"><span class="bl">Fresno</span><div class="bar-track"><div class="bar-fill warm" data-w="9"></div></div><span class="bv">1,203,383</span></div>
+    <p class="note">Fresno alone is twice all of Wyoming. The LA metro alone is bigger than Georgia. But demand does not scale linearly: California permits 2.6 housing units per 1,000 residents against Florida's 7.6, and state population is down 0.5% since 2020 while Florida grew 8.9%. Full-coverage California is roughly 1.4 to 2 times a Georgia-sized revenue opportunity, not 3.5 times.</p>
+  </div>
+  <div class="grid g3">
+    <div class="stat"><div class="n">41,977</div><div class="l">ADU permits in 2025, 26% of all homes permitted</div><div class="s">CA HCD. Half are garage conversions: interior demo, concrete, grading, excavation attach to every build</div></div>
+    <div class="stat"><div class="n">1977-78</div><div class="l">Median California home build year</div><div class="s">54.8% pre-1980, LA median 1964-65, values roughly double the US. Teardown-rebuild economics work</div></div>
+    <div class="stat"><div class="n">Year-round</div><div class="l">No winter shutdown</div><div class="s">LA averages 34 wet days a year, under 1 freezing night, NOAA normals. Wyoming's seasonality problem does not exist here</div></div>
+  </div>
+  <div class="callout amber"><b>Fire rebuild is not a lead pool.</b> The January 2025 LA fires destroyed 16,251 structures, but debris removal finished in September 2025 under the government program. Rebuild flows through GC and insurance channels, not demolition search. We do not underwrite this plan on fire demand.</div>
+</section>
+
+<section id="legal">
+  <h2>The legal gate</h2>
+  <p class="lede">This is the one item that can kill the deal, and it is about structure, not market. It gets cleared before launch, not after.</p>
+  <div class="card">
+    <ul class="clean">
+      <li><b>Referral payment risk.</b> California BPC 7157(d) bars contractors paying compensation to non-licensees for work of improvement. The CSLB's published position calls referral fees illegal. A contingent 10% of closed job value paid to an unlicensed operator is the highest-risk form of this model.</li>
+      <li><b>Counterpoint.</b> CSLB guidance also says referral services are legal within limits, and Google LSA, BuildZoom and others operate paid lead models in California today. A compliant structure likely exists. It is probably a flat per-lead fee or a marketing-services agreement, not a contingent share.</li>
+      <li><b>Advertising rules.</b> Advertising construction without a licence in that classification is a misdemeanor (BPC 7027.1). Partner licence numbers must appear in advertising (BPC 7030.5). Georgia and Florida site copy cannot be copied verbatim.</li>
+      <li><b>Call recording.</b> California is all-party consent (Penal Code 632). Every forwarded call needs a recording announcement at the start. Penalties run to $2,500 per violation plus class actions.</li>
+      <li><b>Partner licence scope.</b> C-21 covers demolition. Grading and excavation leads need C-12 or A classification on the same partner, or those leads cannot legally be taken.</li>
+    </ul>
+    <p class="note">Action: California attorney opinion on structure before launch. Non-negotiable. If counsel says no compliant paid-forwarding structure exists, the deal becomes flat-fee marketing only, or it dies. Everything else in this brief assumes counsel clears a structure.</p>
+  </div>
+</section>
+
+<section id="competition">
+  <h2>Competition: already here, still contestable</h2>
+  <p class="lede">Live SERP checks across big metros and mid-size cities. No keyword tools. What actually ranks today:</p>
+  <div class="grid g2">
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:8px">What we found <span class="tag info">Live checks, 17 Dec 2026</span></h3>
+      <ul class="clean">
+        <li><b>Directories hold the top.</b> contractorsranked.com, pendium.ai, expertise.com, buildzoom.com and truelocalpros.com sit in top slots in every big city, plus exact-match lead-gen sites. Not unbeatable local brands.</li>
+        <li><b>Mid-size cities are weak fields.</b> Fresno, Bakersfield, Modesto, Stockton, Riverside, Santa Rosa: 14 to 26 ranked contractors, top review counts 18 to 114, Facebook and Instagram posts ranking in Riverside and Stockton.</li>
+        <li><b>Big-metro head terms are a slow maybe.</b> LA, San Diego, San Jose, Sacramento have content-strong incumbents. Positions 6 to 10 realistic in year one.</li>
+        <li><b>Maps packs unreachable without a GBP,</b> as everywhere. Big-metro pack contenders carry 100 to 600 reviews, much of it junk-removal firms. Structural, pool and concrete searchers scroll to organic.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--navy);margin-bottom:8px">What it means <span class="tag warn">Read before building</span></h3>
+      <ul class="clean">
+        <li><b>We are network two or three, not one.</b> Hometown Demolition Pros already runs city sites and GBPs across California. Tree and land-clearing networks run city subdomains with 833 numbers.</li>
+        <li><b>Thin pages will not cut it.</b> The content bar in big metros is permit-grade local detail. Scaled thin content risks demotion. Page quality budget goes up versus smaller states.</li>
+        <li><b>Cost and permit intent is organic-served and high value.</b> Bay Area pool removal estimates run $10,500 to $21,500. Cost-guide pages convert.</li>
+        <li><b>Spanish demand is 28.5% of the state.</b> 10.6 million people speak Spanish at home, ACS. English-only pages cede that share in LA, Inland Empire and Central Valley unless call answering handles Spanish.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="funnel">
+  <h2>The lead funnel, honestly</h2>
+  <p class="lede">Built from population and housing scale, not keyword tools. Every step labelled: measured, or assumption.</p>
+  <div class="card">
+    <div class="funnel">
+      <div class="fstep"><div class="fl">Addressable searches<small>Demolition-led services, whole state</small></div><div class="bar-track"><div class="bar-fill" data-w="100"></div></div><div class="fv">40,000 to 90,000<small>per month, assumption</small></div></div>
+      <div class="fstep"><div class="fl">Visits to our site<small>300 to 500 pages, 25 to 40% top-10 by month 12</small></div><div class="bar-track"><div class="bar-fill warm" data-w="22"></div></div><div class="fv">800 to 2,500<small>per month at maturity</small></div></div>
+      <div class="fstep"><div class="fl">Calls<small>Visitor-to-call conversion, assumption</small></div><div class="bar-track"><div class="bar-fill warm" data-w="10"></div></div><div class="fv">40 to 160<small>per month</small></div></div>
+      <div class="fstep"><div class="fl">Qualified leads, gross statewide<small>Before partner coverage filter</small></div><div class="bar-track"><div class="bar-fill hot" data-w="5"></div></div><div class="fv">10 to 40<small>per month at maturity</small></div></div>
+      <div class="fstep"><div class="fl">Serviceable, one regional partner<small>Depends entirely on partner location</small></div><div class="bar-track"><div class="bar-fill hot" data-w="3"></div></div><div class="fv">5 to 15<small>per month. Wyoming was 1 to 4</small></div></div>
+    </div>
+    <p class="note">One lead a day is not year-one credible here either. Unlike Wyoming, it sits at the top of the mature gross range with multi-partner coverage. Coverage, not demand, is what converts gross leads into money.</p>
+  </div>
+</section>
+
+<section id="calculator">
+  <h2>Revenue calculator</h2>
+  <p class="lede">Move the sliders. Presets show the conservative SoCal case, the optimistic case, whole-state mature, and Wyoming for contrast. Close rate is unmeasured until a paid test or first partner reports real numbers.</p>
+  <div class="card">
+    <div class="presets">
+      <button data-preset="base" class="active">SoCal conservative</button>
+      <button data-preset="opt">SoCal optimistic</button>
+      <button data-preset="state">Whole-state mature</button>
+      <button data-preset="wy">Wyoming contrast</button>
+    </div>
+    <div class="calc">
+      <div>
+        <div class="slider">
+          <div class="row"><label for="leads">Qualified leads per month</label><span class="val" id="leadsVal">15</span></div>
+          <input type="range" id="leads" min="1" max="60" step="1" value="15">
+          <div class="hint">Serviceable leads, after partner coverage. SoCal conservative 15, optimistic 40.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="close">Close rate</label><span class="val" id="closeVal">20%</span></div>
+          <input type="range" id="close" min="5" max="50" step="1" value="20">
+          <div class="hint">Unmeasured. Paid test exists to buy this number.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="job">Average closed job value</label><span class="val" id="jobVal">$12,000</span></div>
+          <input type="range" id="job" min="3000" max="50000" step="500" value="12000">
+          <div class="hint">Blended demolition-led $12,000 to $20,000. LA teardown $12,000 to $35,000, pool removal $8,000 to $30,000, SoCal to-dirt upper bound $43,200 to $52,800.</div>
+        </div>
+        <div class="slider">
+          <div class="row"><label for="share">Our share</label><span class="val" id="shareVal">10%</span></div>
+          <input type="range" id="share" min="5" max="25" step="1" value="10">
+          <div class="hint">10% shown for comparison. Legal structure may convert this to a flat per-lead fee of equal expected value.</div>
+        </div>
+      </div>
+      <div class="outputs">
+        <div class="o"><span class="ol">Closed jobs / month</span><span class="ov" id="outCloses">3</span></div>
+        <div class="o"><span class="ol">Revenue to us / month</span><span class="ov" id="outMonthly">$3,600</span></div>
+        <div class="o"><span class="ol">Revenue to us / year</span><span class="ov" id="outYearly">$43,200</span></div>
+        <div class="o"><span class="ol">Value per qualified lead</span><span class="ov" id="outPerLead">$240</span></div>
+        <div class="o"><span class="ol">Reality check</span><span class="ov" id="outCheck" style="font-size:15px;text-align:right;max-width:190px">Within evidence range</span></div>
+      </div>
+    </div>
+    <p class="note">Market price of a lead: no Local Services Ads category exists for demolition or excavation. Networx publishes exclusive leads at demolition $61 to $143, excavation $57 to $63, land clearing $95 to $105. A qualified exclusive California lead brackets $60 to $170. Our organic lead expected value at 20 to 30% close is $240 to $600. The arbitrage is real if rankings and partners hold. Break-even is easy: at $500 a month of effort, one close every 2 to 4 months covers it. Capture and partners are the constraint, not cash.</p>
+  </div>
+</section>
+
+<section id="coverage">
+  <h2>Partner coverage is the real build</h2>
+  <p class="lede">One contractor cannot cover California. Statewide is 6 to 10 partner relationships, each with recruitment, licence and insurance vetting, call tracking, reporting discipline and churn replacement.</p>
+  <div class="timeline">
+    <div class="tstep"><div class="when">Phase 1</div><h3>SoCal, 3 partners</h3><p>LA and Orange County, Inland Empire, San Diego. About 53% of state population and permits. Pages weighted here first, mid-size cities and long tails leading.</p></div>
+    <div class="tstep"><div class="when">Phase 2</div><h3>Bay Area + Sacramento</h3><p>Highest job values in the state, strongest competition. Added once SoCal structure, legal form and close rates are proven.</p></div>
+    <div class="tstep"><div class="when">Phase 3</div><h3>Central Valley + rest</h3><p>Fresno, Bakersfield, Stockton, Modesto. Weak SERP fields, national-level job values, Spanish call handling matters most here.</p></div>
+    <div class="tstep"><div class="when">Full coverage</div><h3>6 to 10 partners</h3><p>Management effort migrates from about $500 a month toward $3,000 a month as clusters add. That cost is in the model, not a surprise later.</p></div>
+  </div>
+  <div class="callout green" style="margin-top:18px"><b>Partner spec:</b> C-21 demolition plus C-12 or A earthwork classification, insured, answers calls live, Spanish-capable answering in SoCal and Central Valley, shared call tracking with recording announcement, close reporting agreed in writing. No tracking, no leads.</div>
+</section>
+
+<section id="options">
+  <h2>Options, ranked</h2>
+  <p class="lede">Same build slot, five ways to spend it. Ranked by expected return against risk.</p>
+  <div class="card">
+    <div class="opt">
+      <div class="rank">1</div>
+      <div>
+        <h3>SoCal cluster first, legal clearance first <span class="tag ok">Recommended</span></h3>
+        <p>Attorney opinion on structure, then 3 partners, then build weighted to SoCal mid-size cities and long tails. Conservative mature $3,600 a month, optimistic $21,600 a month, assumptions labelled. Whole-state becomes year-two expansion.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank">2</div>
+      <div>
+        <h3>Paid test inside SoCal before full build <span class="tag info">Buys the missing numbers</span></h3>
+        <p>$1,500 to $3,000 of Search Ads over 60 to 90 days in one cluster. Measures real cost per call and real close rate, the two numbers every projection here rests on. Runs after legal structure is cleared, alongside partner recruitment.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank">3</div>
+      <div>
+        <h3>SoCal-only permanent <span class="tag warn">Safe, leaves money</span></h3>
+        <p>Stop at 3 partners. Still a Georgia-sized population with bigger tickets. Forfeits Bay Area job values and Central Valley weak-field rankings.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank dim">4</div>
+      <div>
+        <h3>Whole-state day one <span class="tag no">No as opening move</span></h3>
+        <p>6 to 10 partners, statewide page build, legal structure unproven, close rate unmeasured. Every risk taken at once for demand we cannot service yet. Yes as year-two expansion, no as the opening move.</p>
+      </div>
+    </div>
+    <div class="opt">
+      <div class="rank dim">5</div>
+      <div>
+        <h3>Skip California <span class="tag no">Weakest</span></h3>
+        <p>SoCal alone is a Georgia-sized population with double the per-close value and year-round work. Skipping leaves the best expansion slot we have on the table.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="decision">
+  <div class="decision">
+    <h2>Decision needed</h2>
+    <p>Our recommendation: approve the staged SoCal build, with California attorney clearance on the payment structure as step one. The one thing we should not do is launch whole-state on an unproven legal structure with no partners signed.</p>
+    <div class="opts">
+      <div class="do"><h3>A. Go SoCal staged</h3><p>Attorney first, 3 partners, build weighted to SoCal. Expansion gates at month 6 and 9.</p></div>
+      <div class="do"><h3>B. Paid test first</h3><p>Legal clearance, then $1,500 to $3,000 ads test in one cluster. Real close rate before build money.</p></div>
+      <div class="do"><h3>C. Skip California</h3><p>Slot redeploys elsewhere. Revisit when partner or legal picture changes.</p></div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer>
+  <div class="wrap">
+    <div class="card">
+      <b style="color:var(--navy)">Sources and method.</b> Population and metros: US Census Bureau Vintage 2025, July 1 2025. ADU and housing permits: CA HCD and Census BPS 2025. Housing stock age and values: ACS 2024/2025. Construction GDP: BEA 2025. Job values: published California contractor ranges, LA teardown, SoCal to-dirt, pool removal, checked 17 Dec 2026. Lead prices: Networx published exclusive-lead ranges, LocaliQ construction benchmarks. Legal: California BPC 7157(d), 7027.1, 7030.5, Penal Code 632, CSLB published guidance. Competition: live SERP checks 17 Dec 2026 across LA, San Diego, San Jose, Sacramento, Fresno, Bakersfield, Modesto, Stockton, Riverside, Santa Rosa. No keyword-volume tool was used. Demand pool, capture, conversion and close-rate figures are labelled assumptions built from the evidence above, not measured fact. Three independent audits (fact base, SEO, strategy) sit behind this brief and agree on the verdict.
+    </div>
+    <p style="margin-top:16px">Internal decision brief. Prepared for partner review, 17 Dec 2026.</p>
+  </div>
+</footer>
+<script>
+(function(){
+  var leads=document.getElementById('leads'),close=document.getElementById('close'),
+      job=document.getElementById('job'),share=document.getElementById('share');
+  var fmt=function(n){return '$'+Math.round(n).toLocaleString('en-US')};
+  function update(){
+    var L=+leads.value,C=+close.value,J=+job.value,S=+share.value;
+    document.getElementById('leadsVal').textContent=L;
+    document.getElementById('closeVal').textContent=C+'%';
+    document.getElementById('jobVal').textContent=fmt(J);
+    document.getElementById('shareVal').textContent=S+'%';
+    var closes=L*C/100, monthly=closes*J*S/100;
+    document.getElementById('outCloses').textContent=closes.toFixed(2).replace(/\.?0+$/,'');
+    document.getElementById('outMonthly').textContent=fmt(monthly);
+    document.getElementById('outYearly').textContent=fmt(monthly*12);
+    document.getElementById('outPerLead').textContent=fmt(monthly/L);
+    var chk=document.getElementById('outCheck');
+    if(L>=41){chk.textContent='Above mature gross range. Needs full multi-partner coverage.';chk.style.color='#f0a49b';}
+    else if(L>=26){chk.textContent='Top of mature range. Multi-partner, year two plus.';chk.style.color='#f0c987';}
+    else if(L>=10){chk.textContent='Within evidence range at maturity.';chk.style.color='#9fd8b8';}
+    else{chk.textContent='Conservative. Wyoming-scale output.';chk.style.color='#9fd8b8';}
+  }
+  [leads,close,job,share].forEach(function(el){el.addEventListener('input',function(){
+    document.querySelectorAll('.presets button').forEach(function(b){b.classList.remove('active')});
+    update();
+  })});
+  var presets={
+    base:{l:15,c:20,j:12000,s:10},
+    opt:{l:40,c:30,j:18000,s:10},
+    state:{l:40,c:25,j:15000,s:10},
+    wy:{l:3,c:25,j:10000,s:10}
+  };
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.presets button').forEach(function(b){b.classList.remove('active')});
+      btn.classList.add('active');
+      var p=presets[btn.getAttribute('data-preset')];
+      leads.value=p.l;close.value=p.c;job.value=p.j;share.value=p.s;
+      update();
+    });
+  });
+  update();
+  var bars=document.querySelectorAll('.bar-fill');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){e.target.style.width=e.target.getAttribute('data-w')+'%';io.unobserve(e.target);}
+      });
+    },{threshold:.35});
+    bars.forEach(function(b){io.observe(b)});
+  }else{
+    bars.forEach(function(b){b.style.width=b.getAttribute('data-w')+'%'});
+  }
+})();
+</script>
+</body>
+</html>
